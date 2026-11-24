@@ -1,0 +1,2277 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>สุขสันต์วันเกิด 30 ปี เมเนเจอร์! • Patch 24.11 🎉</title>
+
+  <!-- Google Fonts: Prompt & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    /* =====================================================================
+       1. DESIGN TOKENS & RESET
+    ===================================================================== */
+    :root {
+      --bg-navy: #0f172a;
+      --bg-indigo: #1e1b4b;
+      --bg-plum: #291d4a;
+      --card-cream: #fffdf9;
+      --card-soft: #fff8ee;
+      --gold: #fbbf24;
+      --gold-dark: #d97706;
+      --coral: #fb7185;
+      --coral-dark: #e11d48;
+      --emerald: #10b981;
+      --emerald-dark: #059669;
+      --violet: #7c3aed;
+      --text-main: #1e293b;
+      --text-muted: #475569;
+      --border-warm: #fde68a;
+      --shadow-card: 0 20px 45px -12px rgba(7, 10, 25, 0.55);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Prompt', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: radial-gradient(circle at 15% 10%, #2a225a 0%, #1e1b4b 42%, #0f172a 100%);
+      color: var(--text-main);
+      min-height: 100vh;
+      overflow-x: hidden;
+      overflow-y: hidden; /* Unlocked when gift box opens */
+      line-height: 1.65;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .mono {
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    /* =====================================================================
+       2. CONFETTI CANVAS & AMBIENT BACKGROUND STARS
+    ===================================================================== */
+    #confetti-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 999;
+    }
+
+    .ambient-stars {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .star-dot {
+      position: absolute;
+      border-radius: 50%;
+      background: #fde68a;
+      opacity: 0.4;
+      animation: twinkleStar 3.5s ease-in-out infinite alternate;
+      pointer-events: none;
+    }
+
+    @keyframes twinkleStar {
+      0% { opacity: 0.15; transform: scale(0.8); }
+      100% { opacity: 0.75; transform: scale(1.25); }
+    }
+
+    /* =====================================================================
+       3. TOP-RIGHT FLOATING AUDIO TOGGLE BUTTON
+    ===================================================================== */
+    #audio-toggle-btn {
+      position: fixed;
+      top: 16px;
+      right: 16px;
+      z-index: 900;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 16px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.85);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1.5px solid rgba(251, 191, 36, 0.55);
+      color: #fef3c7;
+      font-family: 'Prompt', sans-serif;
+      font-size: 0.88rem;
+      font-weight: 500;
+      cursor: pointer;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+      transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+    }
+
+    #audio-toggle-btn:hover {
+      transform: translateY(-2px);
+      background: rgba(30, 27, 75, 0.95);
+      border-color: var(--gold);
+    }
+
+    #audio-toggle-btn:active {
+      transform: scale(0.96);
+    }
+
+    /* =====================================================================
+       4. INTRO GIFT BOX OVERLAY (#intro-overlay)
+    ===================================================================== */
+    #intro-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background: radial-gradient(circle at center, rgba(30, 27, 75, 0.97) 0%, rgba(15, 23, 42, 0.99) 100%);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      transition: opacity 0.45s ease, transform 0.45s ease;
+    }
+
+    #intro-overlay.fade-out {
+      opacity: 0;
+      transform: scale(1.04);
+      pointer-events: none;
+    }
+
+    .intro-sparkle {
+      position: absolute;
+      font-size: 1.6rem;
+      opacity: 0.7;
+      pointer-events: none;
+      animation: floatSparkle 4s ease-in-out infinite;
+    }
+
+    @keyframes floatSparkle {
+      0%, 100% { transform: translateY(0) rotate(0deg); }
+      50% { transform: translateY(-14px) rotate(12deg); }
+    }
+
+    .intro-modal {
+      position: relative;
+      width: 100%;
+      max-width: 480px;
+      background: var(--card-cream);
+      border-radius: 28px;
+      border: 3px solid var(--gold);
+      padding: 36px 26px 32px;
+      text-align: center;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.6), 0 0 40px rgba(251, 191, 36, 0.25);
+      overflow: hidden;
+    }
+
+    .intro-top-strip {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 8px;
+      background: linear-gradient(90deg, var(--coral), var(--gold), var(--emerald), var(--violet));
+      pointer-events: none;
+    }
+
+    .intro-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 16px;
+      border-radius: 999px;
+      background: #fef3c7;
+      border: 1.5px solid #fcd34d;
+      color: #92400e;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 22px;
+      pointer-events: none;
+    }
+
+    /* Animated CSS Gift Box */
+    .gift-stage {
+      position: relative;
+      width: 140px;
+      height: 145px;
+      margin: 0 auto 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      pointer-events: none;
+      animation: giftWiggle 2.4s ease-in-out infinite;
+    }
+
+    @keyframes giftWiggle {
+      0%, 100% { transform: translateY(0) rotate(0deg); }
+      20% { transform: translateY(-6px) rotate(-3deg); }
+      40% { transform: translateY(-3px) rotate(3deg); }
+      60% { transform: translateY(-5px) rotate(-2deg); }
+      80% { transform: translateY(0) rotate(1deg); }
+    }
+
+    .gift-lid {
+      position: relative;
+      width: 128px;
+      height: 28px;
+      background: linear-gradient(135deg, #fb7185 0%, #e11d48 100%);
+      border-radius: 10px;
+      box-shadow: 0 6px 12px rgba(225, 29, 72, 0.3);
+      z-index: 3;
+      transition: transform 0.42s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.35s ease;
+    }
+
+    .gift-lid::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      width: 22px;
+      transform: translateX(-50%);
+      background: linear-gradient(180deg, #fde047, #f59e0b);
+    }
+
+    .gift-bow {
+      position: absolute;
+      top: -20px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 4px;
+    }
+
+    .gift-bow span {
+      width: 24px;
+      height: 20px;
+      border: 4px solid #f59e0b;
+      background: #fef08a;
+      border-radius: 50% 50% 0 50%;
+      transform: rotate(-18deg);
+    }
+
+    .gift-bow span:last-child {
+      border-radius: 50% 50% 50% 0;
+      transform: rotate(18deg);
+    }
+
+    .gift-box-body {
+      position: relative;
+      width: 112px;
+      height: 86px;
+      background: linear-gradient(180deg, #f43f5e 0%, #be123c 100%);
+      border-radius: 0 0 16px 16px;
+      box-shadow: 0 14px 25px rgba(190, 18, 60, 0.35);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 2;
+    }
+
+    .gift-box-body::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      width: 22px;
+      transform: translateX(-50%);
+      background: linear-gradient(180deg, #facc15, #d97706);
+    }
+
+    .gift-tag-30 {
+      position: relative;
+      z-index: 4;
+      background: #fffbeb;
+      color: #b45309;
+      border: 2.5px solid #fbbf24;
+      border-radius: 999px;
+      padding: 4px 14px;
+      font-weight: 700;
+      font-size: 1.25rem;
+      box-shadow: 0 4px 14px rgba(251, 191, 36, 0.65);
+      transform: rotate(-6deg);
+    }
+
+    .gift-stage.is-opening {
+      animation: none;
+    }
+
+    .gift-stage.is-opening .gift-lid {
+      transform: translateY(-48px) rotate(-18deg) scale(1.06);
+      opacity: 0.9;
+    }
+
+    .intro-title {
+      font-size: 1.55rem;
+      font-weight: 700;
+      color: #0f172a;
+      line-height: 1.35;
+      margin-bottom: 10px;
+    }
+
+    .intro-title span {
+      color: var(--coral-dark);
+    }
+
+    .intro-subtitle {
+      font-size: 0.98rem;
+      color: var(--text-muted);
+      margin-bottom: 24px;
+    }
+
+    #open-box-btn {
+      position: relative;
+      z-index: 50;
+      cursor: pointer;
+      width: 100%;
+      padding: 16px 24px;
+      border: none;
+      border-radius: 18px;
+      background: linear-gradient(135deg, #f59e0b 0%, #fb7185 55%, #e11d48 100%);
+      color: #ffffff;
+      font-family: 'Prompt', sans-serif;
+      font-size: 1.12rem;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+      box-shadow: 0 12px 28px rgba(225, 29, 72, 0.42), 0 0 0 0 rgba(251, 191, 36, 0.65);
+      animation: btnPulseGlow 2s infinite;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    #open-box-btn:hover {
+      transform: translateY(-2px) scale(1.02);
+      box-shadow: 0 16px 32px rgba(225, 29, 72, 0.5);
+    }
+
+    #open-box-btn:active {
+      transform: scale(0.97);
+    }
+
+    @keyframes btnPulseGlow {
+      0%, 100% { box-shadow: 0 12px 28px rgba(225, 29, 72, 0.42), 0 0 0 0 rgba(251, 191, 36, 0.6); }
+      50% { box-shadow: 0 12px 28px rgba(225, 29, 72, 0.42), 0 0 0 12px rgba(251, 191, 36, 0); }
+    }
+
+    /* =====================================================================
+       5. MAIN LAYOUT CONTAINER & SECTION CARDS
+    ===================================================================== */
+    .container {
+      position: relative;
+      z-index: 10;
+      width: 100%;
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 72px 16px 115px;
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+    }
+
+    .card {
+      background: var(--card-cream);
+      border-radius: 26px;
+      border: 2px solid rgba(253, 230, 138, 0.85);
+      box-shadow: var(--shadow-card);
+      padding: 28px 22px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    @media (min-width: 600px) {
+      .card {
+        padding: 34px 32px;
+      }
+    }
+
+    .section-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 14px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+
+    .section-title {
+      font-size: 1.42rem;
+      font-weight: 700;
+      color: #0f172a;
+      line-height: 1.35;
+      margin-bottom: 8px;
+    }
+
+    @media (min-width: 600px) {
+      .section-title {
+        font-size: 1.65rem;
+      }
+    }
+
+    .section-desc {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+      margin-bottom: 20px;
+    }
+
+    /* =====================================================================
+       6. HERO SECTION
+    ===================================================================== */
+    .hero-section {
+      text-align: center;
+      padding: 12px 6px 4px;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 18px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, rgba(251, 191, 36, 0.22), rgba(251, 113, 133, 0.22));
+      border: 1.5px solid rgba(251, 191, 36, 0.65);
+      color: #fde68a;
+      font-size: 0.92rem;
+      font-weight: 600;
+      margin-bottom: 16px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+    }
+
+    .hero-title {
+      font-size: 2.15rem;
+      font-weight: 700;
+      line-height: 1.25;
+      background: linear-gradient(135deg, #ffffff 0%, #fde68a 48%, #fda4af 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      margin-bottom: 14px;
+      text-shadow: 0 4px 24px rgba(251, 191, 36, 0.15);
+    }
+
+    @media (min-width: 600px) {
+      .hero-title {
+        font-size: 2.85rem;
+      }
+    }
+
+    .hero-subtitle {
+      background: rgba(255, 253, 249, 0.96);
+      color: #1e293b;
+      border-radius: 22px;
+      border: 2px solid var(--gold);
+      padding: 18px 20px;
+      font-size: 1rem;
+      line-height: 1.7;
+      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.35);
+    }
+
+    /* =====================================================================
+       7. SECTION 3: SYSTEM UPDATE GREETING CARD (ONLY OPTION B)
+    ===================================================================== */
+    .os-card {
+      padding: 0;
+      border: 2px solid #c4b5fd;
+    }
+
+    .os-header {
+      background: linear-gradient(90deg, #1e1b4b 0%, #312e81 55%, #4c1d95 100%);
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      color: #f8fafc;
+    }
+
+    .os-dots {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .os-dot {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+    }
+
+    .os-dot.red { background: #fb7185; }
+    .os-dot.yellow { background: #fbbf24; }
+    .os-dot.green { background: #34d399; }
+
+    .os-title-bar {
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      color: #fde68a;
+    }
+
+    .os-version-pill {
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      color: #e0e7ff;
+    }
+
+    .os-body {
+      padding: 24px 22px 28px;
+    }
+
+    @media (min-width: 600px) {
+      .os-body {
+        padding: 28px 30px 32px;
+      }
+    }
+
+    .patch-message-box {
+      background: #f5f3ff;
+      border: 1.5px solid #ddd6fe;
+      border-radius: 18px;
+      padding: 18px 20px;
+      color: #1e293b;
+      font-size: 1rem;
+      line-height: 1.75;
+      margin-bottom: 20px;
+    }
+
+    .patch-message-box strong {
+      color: #4c1d95;
+    }
+
+    .patch-highlight {
+      color: #e11d48;
+      font-weight: 700;
+    }
+
+    #install-v30-btn {
+      width: 100%;
+      padding: 14px 20px;
+      border: none;
+      border-radius: 16px;
+      background: linear-gradient(135deg, #6d28d9 0%, #9333ea 50%, #db2777 100%);
+      color: #ffffff;
+      font-family: 'Prompt', sans-serif;
+      font-size: 1.02rem;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 10px 22px rgba(109, 40, 217, 0.3);
+      transition: transform 0.2s ease, opacity 0.2s ease;
+    }
+
+    #install-v30-btn:hover:not(:disabled) {
+      transform: translateY(-2px);
+    }
+
+    #install-v30-btn:disabled {
+      cursor: default;
+      opacity: 0.92;
+    }
+
+    .install-progress-wrap {
+      display: none;
+      margin-top: 16px;
+      background: #f1f5f9;
+      border-radius: 14px;
+      padding: 14px 16px;
+      border: 1px solid #cbd5e1;
+    }
+
+    .install-progress-wrap.active {
+      display: block;
+    }
+
+    .install-status-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: #334155;
+      margin-bottom: 8px;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 12px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      width: 0%;
+      height: 100%;
+      background: linear-gradient(90deg, #7c3aed, #ec4899, #f59e0b);
+      border-radius: 999px;
+      transition: width 0.15s linear;
+    }
+
+    .upgrade-complete-badge {
+      display: none;
+      margin-top: 14px;
+      padding: 12px 16px;
+      border-radius: 14px;
+      background: #ecfdf5;
+      border: 1.5px solid #6ee7b7;
+      color: #065f46;
+      font-weight: 600;
+      font-size: 0.96rem;
+      text-align: center;
+    }
+
+    .upgrade-complete-badge.show {
+      display: block;
+      animation: popIn 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    /* =====================================================================
+       8. SECTION 4: INTERACTIVE BIRTHDAY CAKE (CANDLES 3 & 0)
+    ===================================================================== */
+    .cake-section {
+      text-align: center;
+    }
+
+    .cake-stage {
+      position: relative;
+      width: 260px;
+      margin: 12px auto 22px;
+      padding-top: 46px;
+      user-select: none;
+    }
+
+    .candles-row {
+      display: flex;
+      justify-content: center;
+      gap: 28px;
+      position: relative;
+      z-index: 5;
+      margin-bottom: -4px;
+    }
+
+    .candle-unit {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .flame {
+      width: 18px;
+      height: 28px;
+      border-radius: 50% 50% 50% 50% / 65% 65% 35% 35%;
+      background: radial-gradient(ellipse at bottom, #ffffff 0%, #fef08a 45%, #f97316 85%, #ef4444 100%);
+      box-shadow: 0 0 14px 4px rgba(251, 191, 36, 0.8), 0 0 28px 8px rgba(249, 115, 22, 0.45);
+      margin-bottom: 4px;
+      transform-origin: bottom center;
+      animation: flameFlicker 0.16s infinite alternate ease-in-out;
+      transition: transform 0.3s ease, opacity 0.3s ease;
+    }
+
+    .flame.out {
+      transform: scale(0) translateY(8px);
+      opacity: 0;
+      animation: none;
+    }
+
+    @keyframes flameFlicker {
+      0% { transform: scale(1) rotate(-3deg); }
+      100% { transform: scale(1.08, 0.94) rotate(3deg); }
+    }
+
+    .smoke-puff {
+      position: absolute;
+      top: -18px;
+      font-size: 1.25rem;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .smoke-puff.rise {
+      animation: floatSmoke 1.6s ease-out forwards;
+    }
+
+    @keyframes floatSmoke {
+      0% { opacity: 0.95; transform: translateY(0) scale(0.7); }
+      100% { opacity: 0; transform: translateY(-46px) translateX(8px) scale(1.5); }
+    }
+
+    .candle-num {
+      width: 44px;
+      height: 54px;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.85rem;
+      font-weight: 700;
+      color: #ffffff;
+      border: 2.5px solid #ffffff;
+      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.18);
+    }
+
+    .candle-num.three {
+      background: linear-gradient(180deg, #fb7185 0%, #e11d48 100%);
+    }
+
+    .candle-num.zero {
+      background: linear-gradient(180deg, #fbbf24 0%, #d97706 100%);
+    }
+
+    .candle-stick {
+      width: 8px;
+      height: 10px;
+      background: #fde68a;
+      border-radius: 0 0 4px 4px;
+    }
+
+    .cake-tier-top {
+      width: 176px;
+      height: 62px;
+      margin: 0 auto;
+      background: linear-gradient(180deg, #ffe4e6 0%, #fecdd3 100%);
+      border-radius: 22px 22px 6px 6px;
+      border: 2px solid #ffffff;
+      position: relative;
+      overflow: hidden;
+      box-shadow: inset 0 -6px 0 rgba(244, 63, 94, 0.15);
+    }
+
+    .icing-drips {
+      display: flex;
+      justify-content: space-around;
+    }
+
+    .icing-drips span {
+      width: 24px;
+      height: 20px;
+      background: #ffffff;
+      border-radius: 0 0 999px 999px;
+    }
+
+    .icing-drips span:nth-child(even) {
+      height: 27px;
+    }
+
+    .cake-berries {
+      margin-top: 6px;
+      font-size: 0.85rem;
+      letter-spacing: 6px;
+    }
+
+    .cake-tier-bottom {
+      width: 232px;
+      height: 76px;
+      margin: 0 auto;
+      background: linear-gradient(180deg, #fef3c7 0%, #fde68a 100%);
+      border-radius: 16px 16px 12px 12px;
+      border: 2px solid #ffffff;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 10px 20px rgba(0, 0, 0, 0.12);
+    }
+
+    .choco-drips {
+      display: flex;
+      justify-content: space-around;
+    }
+
+    .choco-drips span {
+      width: 26px;
+      height: 18px;
+      background: #fb7185;
+      border-radius: 0 0 999px 999px;
+    }
+
+    .choco-drips span:nth-child(odd) {
+      height: 25px;
+    }
+
+    .cake-label {
+      margin-top: 10px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: #92400e;
+    }
+
+    .cake-plate {
+      width: 256px;
+      height: 14px;
+      margin: 0 auto;
+      background: linear-gradient(90deg, #cbd5e1, #f8fafc, #cbd5e1);
+      border-radius: 999px;
+      box-shadow: 0 6px 12px rgba(15, 23, 42, 0.18);
+    }
+
+    .cake-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    #blow-candles-btn {
+      padding: 14px 24px;
+      border: none;
+      border-radius: 16px;
+      background: linear-gradient(135deg, #f59e0b 0%, #f97316 50%, #e11d48 100%);
+      color: #ffffff;
+      font-family: 'Prompt', sans-serif;
+      font-size: 1.02rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 10px 24px rgba(249, 115, 22, 0.35);
+      transition: transform 0.2s ease;
+    }
+
+    #blow-candles-btn:hover {
+      transform: translateY(-2px);
+    }
+
+    #relight-candles-btn {
+      display: none;
+      padding: 13px 18px;
+      border-radius: 16px;
+      border: 1.5px solid #cbd5e1;
+      background: #f8fafc;
+      color: #334155;
+      font-family: 'Prompt', sans-serif;
+      font-size: 0.92rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s ease;
+    }
+
+    #relight-candles-btn:hover {
+      background: #e2e8f0;
+    }
+
+    .cake-wish-banner {
+      display: none;
+      margin-top: 20px;
+      padding: 20px;
+      border-radius: 20px;
+      background: linear-gradient(135deg, #fffbeb 0%, #fff1f2 100%);
+      border: 2px solid #fbbf24;
+      color: #1e293b;
+      font-size: 1.02rem;
+      font-weight: 500;
+      line-height: 1.7;
+    }
+
+    .cake-wish-banner.show {
+      display: block;
+      animation: popIn 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    /* =====================================================================
+       9. SECTION 5: 30+ PERKS CHECKLIST
+    ===================================================================== */
+    .perks-progress-bar {
+      display: inline-block;
+      background: #ecfdf5;
+      border: 1.5px solid #a7f3d0;
+      color: #065f46;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      margin-bottom: 18px;
+    }
+
+    .perks-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    @media (min-width: 560px) {
+      .perks-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .perk-card {
+      position: relative;
+      background: #ffffff;
+      border: 2px solid #e2e8f0;
+      border-radius: 18px;
+      padding: 16px;
+      cursor: pointer;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+      user-select: none;
+    }
+
+    .perk-card:hover {
+      transform: translateY(-2px);
+      border-color: #34d399;
+    }
+
+    .perk-card.claimed {
+      background: #f0fdf4;
+      border-color: #10b981;
+    }
+
+    .perk-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      background: #fef3c7;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.45rem;
+      flex-shrink: 0;
+    }
+
+    .perk-text {
+      flex: 1;
+    }
+
+    .perk-title {
+      font-size: 0.96rem;
+      font-weight: 600;
+      color: #0f172a;
+      line-height: 1.4;
+      margin-bottom: 6px;
+    }
+
+    .perk-tap-hint {
+      display: inline-block;
+      font-size: 0.78rem;
+      color: #059669;
+      background: #d1fae5;
+      padding: 2px 10px;
+      border-radius: 999px;
+      font-weight: 500;
+    }
+
+    .perk-card.claimed .perk-tap-hint {
+      display: none;
+    }
+
+    .perk-stamp {
+      display: none;
+      margin-top: 4px;
+      padding: 3px 10px;
+      border-radius: 8px;
+      border: 2px solid #059669;
+      background: #ecfdf5;
+      color: #047857;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      transform: rotate(-3deg);
+    }
+
+    .perk-card.claimed .perk-stamp {
+      display: inline-block;
+      animation: popIn 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .perks-all-done {
+      display: none;
+      margin-top: 16px;
+      padding: 12px 16px;
+      border-radius: 14px;
+      background: #d1fae5;
+      border: 1.5px solid #34d399;
+      color: #064e3b;
+      font-weight: 600;
+      font-size: 0.94rem;
+      text-align: center;
+    }
+
+    .perks-all-done.show {
+      display: block;
+      animation: popIn 0.35s ease;
+    }
+
+    /* =====================================================================
+       10. SECTION 6: RUNAWAY BUTTON MINI-GAME
+    ===================================================================== */
+    .runaway-arena {
+      position: relative;
+      width: 100%;
+      height: 215px;
+      border-radius: 20px;
+      background: linear-gradient(180deg, #f8fafc 0%, #fff1f2 100%);
+      border: 2px dashed #fda4af;
+      padding: 18px;
+      overflow: hidden;
+    }
+
+    #safe-choice-btn {
+      position: relative;
+      z-index: 10;
+      display: block;
+      margin: 0 auto;
+      padding: 14px 22px;
+      border: none;
+      border-radius: 16px;
+      background: linear-gradient(135deg, #10b981 0%, #0d9488 100%);
+      color: #ffffff;
+      font-family: 'Prompt', sans-serif;
+      font-size: 0.98rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 10px 20px rgba(16, 185, 129, 0.3);
+      transition: transform 0.2s ease;
+    }
+
+    #safe-choice-btn:hover {
+      transform: scale(1.03);
+    }
+
+    #runaway-btn {
+      position: absolute;
+      left: 50%;
+      top: 126px;
+      transform: translateX(-50%);
+      z-index: 20;
+      padding: 11px 18px;
+      border: none;
+      border-radius: 14px;
+      background: #f43f5e;
+      color: #ffffff;
+      font-family: 'Prompt', sans-serif;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      box-shadow: 0 8px 18px rgba(244, 63, 94, 0.35);
+      transition: left 0.18s cubic-bezier(0.34, 1.56, 0.64, 1), top 0.18s cubic-bezier(0.34, 1.56, 0.64, 1), transform 0.18s ease;
+      user-select: none;
+    }
+
+    .safe-choice-result {
+      display: none;
+      margin-top: 16px;
+      padding: 16px;
+      border-radius: 16px;
+      background: #ecfdf5;
+      border: 2px solid #34d399;
+      color: #065f46;
+      font-weight: 600;
+      font-size: 0.98rem;
+      text-align: center;
+    }
+
+    .safe-choice-result.show {
+      display: block;
+      animation: popIn 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    /* =====================================================================
+       11. SECTION 7: 30+ BLESSING GACHA MACHINE
+    ===================================================================== */
+    .gacha-section {
+      text-align: center;
+    }
+
+    .gacha-capsule-dome {
+      width: 150px;
+      height: 150px;
+      margin: 0 auto 18px;
+      border-radius: 36px;
+      background: linear-gradient(180deg, #7c3aed 0%, #4c1d95 100%);
+      border: 4px solid var(--gold);
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: 0 14px 28px rgba(76, 29, 149, 0.35);
+    }
+
+    .gacha-capsule-dome.shaking {
+      animation: gachaShake 0.45s ease-in-out infinite;
+    }
+
+    @keyframes gachaShake {
+      0%, 100% { transform: rotate(0deg) scale(1); }
+      25% { transform: rotate(-7deg) scale(1.03); }
+      50% { transform: rotate(7deg) scale(1.03); }
+      75% { transform: rotate(-5deg) scale(1.02); }
+    }
+
+    .gacha-window {
+      height: 92px;
+      border-radius: 24px 24px 12px 12px;
+      background: #f8fafc;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-size: 1.9rem;
+      box-shadow: inset 0 4px 10px rgba(0, 0, 0, 0.12);
+    }
+
+    .gacha-slot {
+      height: 24px;
+      border-radius: 8px;
+      background: #0f172a;
+      color: #fde68a;
+      font-size: 0.7rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      letter-spacing: 0.08em;
+    }
+
+    #gacha-btn {
+      padding: 15px 24px;
+      border: none;
+      border-radius: 16px;
+      background: linear-gradient(135deg, #7c3aed 0%, #c026d3 100%);
+      color: #ffffff;
+      font-family: 'Prompt', sans-serif;
+      font-size: 1.02rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 10px 24px rgba(124, 58, 237, 0.35);
+      transition: transform 0.2s ease;
+    }
+
+    #gacha-btn:hover:not(:disabled) {
+      transform: translateY(-2px);
+    }
+
+    .gacha-prize-card {
+      display: none;
+      margin-top: 20px;
+      padding: 20px;
+      border-radius: 20px;
+      background: linear-gradient(135deg, #fffbeb 0%, #f5f3ff 100%);
+      border: 2px solid var(--gold);
+      text-align: center;
+    }
+
+    .gacha-prize-card.show {
+      display: block;
+      animation: popIn 0.38s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .gacha-rarity-tag {
+      display: inline-block;
+      padding: 4px 14px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #ffffff;
+      margin-bottom: 10px;
+    }
+
+    .gacha-rarity-tag.ur {
+      background: linear-gradient(90deg, #f59e0b, #ea580c);
+    }
+
+    .gacha-rarity-tag.ssr {
+      background: linear-gradient(90deg, #e11d48, #9333ea);
+    }
+
+    .gacha-prize-emoji {
+      font-size: 2.8rem;
+      margin-bottom: 6px;
+    }
+
+    .gacha-prize-name {
+      font-size: 1.12rem;
+      font-weight: 700;
+      color: #0f172a;
+      margin-bottom: 6px;
+    }
+
+    .gacha-prize-desc {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+    }
+
+    /* =====================================================================
+       12. SECTION 8: FLOATING EMOJI REACTION BAR
+    ===================================================================== */
+    .reaction-dock {
+      position: fixed;
+      bottom: 14px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 700;
+      background: rgba(15, 23, 42, 0.9);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1.5px solid rgba(251, 191, 36, 0.6);
+      border-radius: 999px;
+      padding: 8px 14px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: 0 14px 35px rgba(0, 0, 0, 0.55);
+      max-width: calc(100vw - 24px);
+    }
+
+    .emoji-btn {
+      width: 42px;
+      height: 42px;
+      border: none;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.08);
+      font-size: 1.35rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+
+    .emoji-btn:hover {
+      background: rgba(251, 191, 36, 0.25);
+      transform: translateY(-3px) scale(1.12);
+    }
+
+    .emoji-btn:active {
+      transform: scale(0.92);
+    }
+
+    .reaction-count-pill {
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(251, 191, 36, 0.18);
+      color: #fde68a;
+      font-size: 0.78rem;
+      font-weight: 600;
+      white-space: nowrap;
+      margin-left: 2px;
+    }
+
+    .flying-emoji {
+      position: fixed;
+      bottom: 68px;
+      font-size: 1.9rem;
+      pointer-events: none;
+      z-index: 950;
+      animation: flyEmojiUp 2s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes flyEmojiUp {
+      0% {
+        opacity: 1;
+        transform: translate(0, 0) scale(0.7) rotate(0deg);
+      }
+      100% {
+        opacity: 0;
+        transform: translate(var(--drift-x, 20px), -420px) scale(1.25) rotate(var(--spin-deg, 18deg));
+      }
+    }
+
+    @keyframes popIn {
+      0% { opacity: 0; transform: scale(0.88); }
+      100% { opacity: 1; transform: scale(1); }
+    }
+
+    .footer-note {
+      text-align: center;
+      color: rgba(226, 232, 240, 0.65);
+      font-size: 0.84rem;
+      padding-top: 4px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Built-in Confetti Canvas -->
+  <canvas id="confetti-canvas"></canvas>
+
+  <!-- Ambient Background Twinkling Stars -->
+  <div class="ambient-stars" id="ambient-stars" aria-hidden="true"></div>
+
+  <!-- Top-Right Floating Audio Toggle -->
+  <button id="audio-toggle-btn" type="button" onclick="toggleAudioMute()">
+    <span id="audio-toggle-icon">🔊</span>
+    <span id="audio-toggle-text">เปิดเสียง</span>
+  </button>
+
+  <!-- =====================================================================
+       1. INTRO GIFT BOX OVERLAY (#intro-overlay)
+  ===================================================================== -->
+  <div id="intro-overlay" role="dialog" aria-modal="true" aria-labelledby="intro-heading">
+    <!-- Decorative Sparkles (Strictly pointer-events: none) -->
+    <span class="intro-sparkle" style="top: 12%; left: 14%; animation-delay: 0s;">✨</span>
+    <span class="intro-sparkle" style="top: 18%; right: 16%; animation-delay: 0.8s;">🎉</span>
+    <span class="intro-sparkle" style="bottom: 16%; left: 18%; animation-delay: 1.4s;">🎂</span>
+    <span class="intro-sparkle" style="bottom: 14%; right: 15%; animation-delay: 2.1s;">⭐</span>
+
+    <div class="intro-modal">
+      <div class="intro-top-strip"></div>
+
+      <div class="intro-badge">
+        <span>📦 พัสดุลับด่วนพิเศษ • 24 พฤศจิกายน</span>
+      </div>
+
+      <!-- Animated CSS Gift Box with Glowing 30 Tag -->
+      <div class="gift-stage" id="gift-stage">
+        <div class="gift-lid">
+          <div class="gift-bow">
+            <span></span>
+            <span></span>
+          </div>
+        </div>
+        <div class="gift-box-body">
+          <div class="gift-tag-30 mono">30</div>
+        </div>
+      </div>
+
+      <h1 class="intro-title" id="intro-heading">
+        มีพัสดุอัปเกรดระบบส่งถึง <span>"เมเนเจอร์"</span>
+      </h1>
+
+      <p class="intro-subtitle">
+        กดเปิดกล่องเพื่อรับ Patch 24.11 ต้อนรับเข้าสู่วัย 30 อย่างเป็นทางการจ้า!
+      </p>
+
+      <button
+        id="open-box-btn"
+        type="button"
+        onclick="handleOpenGiftBox()"
+        style="position: relative; z-index: 50; cursor: pointer;"
+      >
+        🎁 กดเปิดกล่องพัสดุลับ
+      </button>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       MAIN CELEBRATION PAGE
+  ===================================================================== -->
+  <main class="container">
+
+    <!-- 2. HERO SECTION -->
+    <header class="hero-section">
+      <div class="hero-badge">
+        <span>24 พฤศจิกายน • Level 30 Unlocked! 🎉</span>
+      </div>
+
+      <h1 class="hero-title">
+        สุขสันต์วันเกิดจ้า เมเนเจอร์!
+      </h1>
+
+      <p class="hero-subtitle">
+        24 พ.ย. นี้ ยินดีต้อนรับสู่คลับเลข 3 อย่างเป็นทางการ — พื้นที่ที่กาแฟดำเริ่มอร่อย และเสียงลั่นของกระดูกเริ่มดังกว่าเสียงแจ้งเตือนงาน ☕🦴
+      </p>
+    </header>
+
+    <!-- 3. GREETING CARD — ONLY OPTION B (SYSTEM UPDATE PATCH 24.11) -->
+    <section class="card os-card" aria-label="System Update Patch 24.11">
+      <div class="os-header">
+        <div class="os-dots">
+          <span class="os-dot red"></span>
+          <span class="os-dot yellow"></span>
+          <span class="os-dot green"></span>
+          <span class="os-title-bar mono">SYSTEM UPDATE • PATCH 24.11</span>
+        </div>
+        <span class="os-version-pill mono">v30.0</span>
+      </div>
+
+      <div class="os-body">
+        <div class="patch-message-box">
+          <strong>ประกาศอัปเดตเวอร์ชัน (Patch 24.11):</strong> เมเนเจอร์ของเราได้อัปเกรดเข้าสู่ <span class="patch-highlight">Version 30.0</span> เรียบร้อยแล้ว! 🚀
+          <br /><br />
+          มาพร้อมฟีเจอร์ใหม่: ความนิ่งสยบทุกเดดไลน์ สกิลมองเห็นงานแก้ตั้งแต่ยังไม่เปิดไฟล์ และความสามารถในการง่วงได้ทุกที่หลัง 4 ทุ่ม ขอให้ปีที่ 30 เป็นปีที่ปังที่สุดของเมเนเจอร์ มีความสุขมากๆ และมีเวลาพักผ่อนเยอะๆ น้า!
+        </div>
+
+        <button id="install-v30-btn" type="button" onclick="installVersion30()">
+          ⚡ กดติดตั้ง Version 30.0
+        </button>
+
+        <div class="install-progress-wrap" id="install-progress-wrap">
+          <div class="install-status-row">
+            <span id="install-status-text">กำลังติดตั้งสกิลความปัง...</span>
+            <span id="install-percent-text" class="mono">0%</span>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" id="install-progress-fill"></div>
+          </div>
+        </div>
+
+        <div class="upgrade-complete-badge" id="upgrade-complete-badge">
+          ✅ อัปเกรดเป็น Version 30.0 สมบูรณ์แล้วจ้า!
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. INTERACTIVE BIRTHDAY CAKE (เป่าเทียนเลข 30) -->
+    <section class="card cake-section" aria-label="เค้กวันเกิดเป่าเทียนเลข 30">
+      <span class="section-pill" style="background: #fef3c7; color: #92400e;">
+        ✨ อธิษฐานในใจแล้วเป่าเลยน้า
+      </span>
+      <h2 class="section-title">เค้กวันเกิดเป่าเทียนเลข 30 🎂</h2>
+      <p class="section-desc" id="cake-subtitle">
+        เทียนเลข 30 กำลังส่องสว่างวิบวับ กดปุ่มด้านล่างเพื่อเป่าเทียนรับพรได้เลย!
+      </p>
+
+      <div class="cake-stage">
+        <!-- Candles 3 and 0 -->
+        <div class="candles-row">
+          <div class="candle-unit">
+            <div class="flame" id="flame-3"></div>
+            <div class="smoke-puff" id="smoke-3">💨</div>
+            <div class="candle-num three mono">3</div>
+            <div class="candle-stick"></div>
+          </div>
+
+          <div class="candle-unit">
+            <div class="flame" id="flame-0"></div>
+            <div class="smoke-puff" id="smoke-0">💨</div>
+            <div class="candle-num zero mono">0</div>
+            <div class="candle-stick"></div>
+          </div>
+        </div>
+
+        <!-- Top Cake Layer -->
+        <div class="cake-tier-top">
+          <div class="icing-drips">
+            <span></span><span></span><span></span><span></span><span></span>
+          </div>
+          <div class="cake-berries">🍓✨🫐✨🍓</div>
+        </div>
+
+        <!-- Bottom Cake Layer -->
+        <div class="cake-tier-bottom">
+          <div class="choco-drips">
+            <span></span><span></span><span></span><span></span><span></span><span></span>
+          </div>
+          <div class="cake-label mono">HAPPY 30TH • 24 NOV</div>
+        </div>
+
+        <!-- Cake Plate -->
+        <div class="cake-plate"></div>
+      </div>
+
+      <div class="cake-actions">
+        <button id="blow-candles-btn" type="button" onclick="blowBirthdayCandles()">
+          กดเพื่อเป่าเทียน &amp; รับพรวัย 30 🎂
+        </button>
+        <button id="relight-candles-btn" type="button" onclick="relightBirthdayCandles()">
+          🔥 จุดเทียนเป่าอีกรอบ
+        </button>
+      </div>
+
+      <div class="cake-wish-banner" id="cake-wish-banner">
+        เย้! สุขสันต์วันเกิด 24 พ.ย. ขอให้ปีนี้เป็นปีทองของเมเนเจอร์ งานปัง เงินพุ่ง สุขภาพแข็งแรง ไม่ปวดหลัง และมีทีมงานที่น่ารักแบบนี้ตลอดไปจ้า! 🥳✨
+      </div>
+    </section>
+
+    <!-- 5. 30+ PERKS CHECKLIST -->
+    <section class="card" aria-label="สวัสดิการต้อนรับวัย 30+">
+      <span class="section-pill" style="background: #d1fae5; color: #065f46;">
+        🎁 สิทธิพิเศษประจำวันที่ 24 พ.ย.
+      </span>
+      <h2 class="section-title">
+        🎁 สวัสดิการต้อนรับวัย 30+ ที่เมเนเจอร์ได้รับทันที (มีผล 24 พ.ย. นี้)
+      </h2>
+      <p class="section-desc">
+        กดที่การ์ดแต่ละใบเพื่อประทับตรารับสิทธิ์ได้เลยจ้า!
+      </p>
+
+      <div class="perks-progress-bar" id="perks-progress-text">
+        รับสิทธิ์แล้ว 0/4 รายการ
+      </div>
+
+      <div class="perks-grid">
+        <div class="perk-card" id="perk-0" onclick="claimPerkItem(0)">
+          <div class="perk-icon">🛌</div>
+          <div class="perk-text">
+            <div class="perk-title">บัตรผ่านเข้าคลับ "4 ทุ่มคือนอน"</div>
+            <span class="perk-tap-hint">👆 แตะเพื่อรับสิทธิ์</span>
+            <span class="perk-stamp mono">APPROVED ✅</span>
+          </div>
+        </div>
+
+        <div class="perk-card" id="perk-1" onclick="claimPerkItem(1)">
+          <div class="perk-icon">💆</div>
+          <div class="perk-text">
+            <div class="perk-title">สกิลติดตัว: เดินผ่านร้านนวดแล้วขาหยุดเองอัตโนมัติ</div>
+            <span class="perk-tap-hint">👆 แตะเพื่อรับสิทธิ์</span>
+            <span class="perk-stamp mono">APPROVED ✅</span>
+          </div>
+        </div>
+
+        <div class="perk-card" id="perk-2" onclick="claimPerkItem(2)">
+          <div class="perk-icon">🧋</div>
+          <div class="perk-text">
+            <div class="perk-title">โควตาสั่งชานม หวาน 25% (เพื่อสุขภาพที่ดี)</div>
+            <span class="perk-tap-hint">👆 แตะเพื่อรับสิทธิ์</span>
+            <span class="perk-stamp mono">APPROVED ✅</span>
+          </div>
+        </div>
+
+        <div class="perk-card" id="perk-3" onclick="claimPerkItem(3)">
+          <div class="perk-icon">🛡️</div>
+          <div class="perk-text">
+            <div class="perk-title">บัฟพิเศษ: ต้านทานคำว่า "ขอแก้นิดเดียว" ได้ดีขึ้น 300%</div>
+            <span class="perk-tap-hint">👆 แตะเพื่อรับสิทธิ์</span>
+            <span class="perk-stamp mono">APPROVED ✅</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="perks-all-done" id="perks-all-done">
+        🥳 อนุมัติครบทั้ง 4 รายการแล้ว! เมเนเจอร์พร้อมเฉิดฉายในวัย 30 เต็มระบบเลย!
+      </div>
+    </section>
+
+    <!-- 6. RUNAWAY BUTTON MINI-GAME -->
+    <section class="card" aria-label="แบบทดสอบความพร้อมวัย 30">
+      <span class="section-pill" style="background: #ffe4e6; color: #be123c;">
+        🎯 แบบทดสอบความพร้อมวัย 30
+      </span>
+      <h2 class="section-title">
+        คืนนี้ฉลองวันเกิดเสร็จ เมเนเจอร์จะเปิดคอมเช็กงานตอนเที่ยงคืนไหม?
+      </h2>
+      <p class="section-desc">
+        เลือกคำตอบที่ถูกต้องตามกฎของคลับเลข 3 ได้เลยจ้า!
+      </p>
+
+      <div class="runaway-arena" id="runaway-arena">
+        <button id="safe-choice-btn" type="button" onclick="handleSafeChoice()">
+          ไม่เปิด! 4 ทุ่มคือนอนจ้า 😴
+        </button>
+
+        <button id="runaway-btn" type="button">
+          เปิดเช็กงานต่อ 💻
+        </button>
+      </div>
+
+      <div class="safe-choice-result" id="safe-choice-result">
+        ถูกต้องที่สุด! นี่แหละเมเนเจอร์ Version 30.0 ตัวจริง พักผ่อนให้เต็มที่เลยน้า 🎉
+      </div>
+    </section>
+
+    <!-- 7. 30+ BLESSING GACHA MACHINE -->
+    <section class="card gacha-section" aria-label="ตู้สุ่มไอเทมมงคลวัย 30">
+      <span class="section-pill" style="background: #f3e8ff; color: #6b21a8;">
+        🎰 ตู้สุ่มไอเทมมงคลวัย 30
+      </span>
+      <h2 class="section-title">สุ่มไอเทมติดตัวสำหรับเมเนเจอร์วัย 30+ ✨</h2>
+      <p class="section-desc">
+        การันตีของดีระดับ UR / SSR ทุกแคปซูล หมุนรับไอเทมประจำปีได้เลย!
+      </p>
+
+      <div class="gacha-capsule-dome" id="gacha-dome">
+        <div class="gacha-window">
+          <span>🔮</span>
+          <span>🌿</span>
+          <span>🧧</span>
+        </div>
+        <div class="gacha-slot mono">PATCH 24.11</div>
+      </div>
+
+      <button id="gacha-btn" type="button" onclick="spinGachaMachine()">
+        🎲 กดหมุนกาชาปองรับไอเทมประจำปี
+      </button>
+
+      <div class="gacha-prize-card" id="gacha-prize-card">
+        <span class="gacha-rarity-tag ur mono" id="gacha-rarity-tag">UR</span>
+        <div class="gacha-prize-emoji" id="gacha-prize-emoji">🌿</div>
+        <div class="gacha-prize-name" id="gacha-prize-name">ชื่อไอเทม</div>
+        <div class="gacha-prize-desc" id="gacha-prize-desc">คำอธิบายไอเทม</div>
+      </div>
+    </section>
+
+    <footer class="footer-note">
+      ส่งมอบความสุขโดยทีมงาน • สุขสันต์วันเกิด 24 พฤศจิกายน จ้า 🎂✨
+    </footer>
+  </main>
+
+  <!-- =====================================================================
+       8. FLOATING EMOJI REACTION BAR
+  ===================================================================== -->
+  <div class="reaction-dock" role="toolbar" aria-label="ส่งอิโมจิฉลองวันเกิด">
+    <button class="emoji-btn" type="button" onclick="spawnFloatingEmojis('🎂', this)" title="ส่งเค้ก">🎂</button>
+    <button class="emoji-btn" type="button" onclick="spawnFloatingEmojis('🥳', this)" title="ฉลองวันเกิด">🥳</button>
+    <button class="emoji-btn" type="button" onclick="spawnFloatingEmojis('🚀', this)" title="อัปเกรดวัย 30">🚀</button>
+    <button class="emoji-btn" type="button" onclick="spawnFloatingEmojis('💆‍♂️', this)" title="คูปองนวด">💆‍♂️</button>
+    <button class="emoji-btn" type="button" onclick="spawnFloatingEmojis('🧋', this)" title="ชานมหวาน 25%">🧋</button>
+    <button class="emoji-btn" type="button" onclick="spawnFloatingEmojis('💖', this)" title="ส่งหัวใจ">💖</button>
+    <div class="reaction-count-pill mono" id="reaction-count-pill">💖 0</div>
+  </div>
+
+  <!-- =====================================================================
+       INLINE SELF-CONTAINED JAVASCRIPT (ZERO EXTERNAL DEPENDENCIES)
+  ===================================================================== -->
+  <script>
+    /* -----------------------------------------------------------------------
+       1. WEB AUDIO API SYNTHESIZER (WRAPPED IN TRY/CATCH SO ERRORS NEVER BLOCK UI)
+    ----------------------------------------------------------------------- */
+    let audioCtx = null;
+    let isAudioMuted = false;
+
+    function getAudioContext() {
+      try {
+        if (!audioCtx) {
+          const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+          if (AudioContextClass) {
+            audioCtx = new AudioContextClass();
+          }
+        }
+        if (audioCtx && audioCtx.state === 'suspended') {
+          audioCtx.resume();
+        }
+        return audioCtx;
+      } catch (err) {
+        console.warn('AudioContext init warning:', err);
+        return null;
+      }
+    }
+
+    function toggleAudioMute() {
+      try {
+        isAudioMuted = !isAudioMuted;
+        const iconEl = document.getElementById('audio-toggle-icon');
+        const textEl = document.getElementById('audio-toggle-text');
+        if (iconEl && textEl) {
+          iconEl.textContent = isAudioMuted ? '🔇' : '🔊';
+          textEl.textContent = isAudioMuted ? 'ปิดเสียง' : 'เปิดเสียง';
+        }
+        if (!isAudioMuted) {
+          playClickSound();
+        }
+      } catch (err) {
+        console.warn(err);
+      }
+    }
+
+    function playToneNote(freq, duration, type, delaySec, volume) {
+      try {
+        if (isAudioMuted) return;
+        const ctx = getAudioContext();
+        if (!ctx) return;
+
+        const startAt = ctx.currentTime + (delaySec || 0);
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+
+        osc.type = type || 'triangle';
+        osc.frequency.setValueAtTime(freq, startAt);
+
+        const vol = volume || 0.14;
+        gain.gain.setValueAtTime(vol, startAt);
+        gain.gain.exponentialRampToValueAtTime(0.001, startAt + duration);
+
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+
+        osc.start(startAt);
+        osc.stop(startAt + duration);
+      } catch (err) {
+        console.warn(err);
+      }
+    }
+
+    function playOpenSound() {
+      try {
+        const notes = [523.25, 659.25, 783.99, 1046.5];
+        notes.forEach(function (freq, index) {
+          playToneNote(freq, 0.34, 'triangle', index * 0.08, 0.16);
+        });
+      } catch (err) {
+        console.warn(err);
+      }
+    }
+
+    function playClickSound() {
+      try {
+        playToneNote(587.33, 0.14, 'sine', 0, 0.14);
+        playToneNote(880, 0.16, 'triangle', 0.06, 0.12);
+      } catch (err) {
+        console.warn(err);
+      }
+    }
+
+    function playGachaSound() {
+      try {
+        const scale = [392, 440, 493.88, 523.25, 587.33, 659.25, 783.99];
+        scale.forEach(function (freq, idx) {
+          playToneNote(freq, 0.11, 'sine', idx * 0.06, 0.12);
+        });
+        setTimeout(function () {
+          playOpenSound();
+        }, 450);
+      } catch (err) {
+        console.warn(err);
+      }
+    }
+
+    function playBirthdaySong() {
+      try {
+        if (isAudioMuted) return;
+        const melody = [
+          { f: 261.63, d: 0.25, t: 0.0 },
+          { f: 261.63, d: 0.25, t: 0.28 },
+          { f: 293.66, d: 0.50, t: 0.56 },
+          { f: 261.63, d: 0.50, t: 1.10 },
+          { f: 349.23, d: 0.50, t: 1.64 },
+          { f: 329.63, d: 0.85, t: 2.18 },
+
+          { f: 261.63, d: 0.25, t: 3.15 },
+          { f: 261.63, d: 0.25, t: 3.43 },
+          { f: 293.66, d: 0.50, t: 3.71 },
+          { f: 261.63, d: 0.50, t: 4.25 },
+          { f: 392.00, d: 0.50, t: 4.79 },
+          { f: 349.23, d: 0.85, t: 5.33 },
+
+          { f: 261.63, d: 0.25, t: 6.30 },
+          { f: 261.63, d: 0.25, t: 6.58 },
+          { f: 523.25, d: 0.50, t: 6.86 },
+          { f: 440.00, d: 0.50, t: 7.40 },
+          { f: 349.23, d: 0.45, t: 7.94 },
+          { f: 329.63, d: 0.45, t: 8.42 },
+          { f: 293.66, d: 0.85, t: 8.90 },
+
+          { f: 466.16, d: 0.25, t: 9.85 },
+          { f: 466.16, d: 0.25, t: 10.13 },
+          { f: 440.00, d: 0.50, t: 10.41 },
+          { f: 349.23, d: 0.50, t: 10.95 },
+          { f: 392.00, d: 0.50, t: 11.49 },
+          { f: 349.23, d: 1.00, t: 12.03 }
+        ];
+
+        melody.forEach(function (note) {
+          playToneNote(note.f, note.d, 'triangle', note.t, 0.16);
+        });
+      } catch (err) {
+        console.warn(err);
+      }
+    }
+
+    /* -----------------------------------------------------------------------
+       2. PURE HTML5 CANVAS CONFETTI PARTICLE SYSTEM
+    ----------------------------------------------------------------------- */
+    const confettiCanvas = document.getElementById('confetti-canvas');
+    const confettiCtx = confettiCanvas ? confettiCanvas.getContext('2d') : null;
+    const confettiColors = ['#fbbf24', '#fb7185', '#34d399', '#60a5fa', '#c084fc', '#f97316', '#fde047'];
+    let confettiParticles = [];
+    let confettiAnimFrame = null;
+
+    function resizeConfettiCanvas() {
+      if (!confettiCanvas) return;
+      confettiCanvas.width = window.innerWidth;
+      confettiCanvas.height = window.innerHeight;
+    }
+
+    window.addEventListener('resize', resizeConfettiCanvas);
+    resizeConfettiCanvas();
+
+    function launchConfetti(originX, originY, count) {
+      if (!confettiCanvas || !confettiCtx) return;
+      const cx = typeof originX === 'number' ? originX : window.innerWidth / 2;
+      const cy = typeof originY === 'number' ? originY : window.innerHeight * 0.45;
+      const total = count || 85;
+
+      for (let i = 0; i < total; i++) {
+        const angle = Math.random() * Math.PI * 2;
+        const speed = 4 + Math.random() * 10;
+        confettiParticles.push({
+          x: cx,
+          y: cy,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed - 4,
+          size: 6 + Math.random() * 6,
+          color: confettiColors[Math.floor(Math.random() * confettiColors.length)],
+          rotation: Math.random() * 360,
+          rotSpeed: (Math.random() - 0.5) * 14,
+          gravity: 0.24 + Math.random() * 0.1,
+          drag: 0.975,
+          alpha: 1,
+          decay: 0.009 + Math.random() * 0.008,
+          isCircle: Math.random() > 0.55
+        });
+      }
+
+      if (!confettiAnimFrame) {
+        renderConfettiLoop();
+      }
+    }
+
+    function renderConfettiLoop() {
+      if (!confettiCanvas || !confettiCtx) return;
+      confettiCtx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+
+      for (let i = confettiParticles.length - 1; i >= 0; i--) {
+        const p = confettiParticles[i];
+        p.vx *= p.drag;
+        p.vy = p.vy * p.drag + p.gravity;
+        p.x += p.vx;
+        p.y += p.vy;
+        p.rotation += p.rotSpeed;
+        p.alpha -= p.decay;
+
+        if (p.alpha <= 0 || p.y > confettiCanvas.height + 30) {
+          confettiParticles.splice(i, 1);
+          continue;
+        }
+
+        confettiCtx.save();
+        confettiCtx.globalAlpha = Math.max(0, p.alpha);
+        confettiCtx.translate(p.x, p.y);
+        confettiCtx.rotate((p.rotation * Math.PI) / 180);
+        confettiCtx.fillStyle = p.color;
+
+        if (p.isCircle) {
+          confettiCtx.beginPath();
+          confettiCtx.arc(0, 0, p.size / 2.2, 0, Math.PI * 2);
+          confettiCtx.fill();
+        } else {
+          confettiCtx.fillRect(-p.size / 2, -p.size / 4, p.size, p.size / 2);
+        }
+
+        confettiCtx.restore();
+      }
+
+      if (confettiParticles.length > 0) {
+        confettiAnimFrame = requestAnimationFrame(renderConfettiLoop);
+      } else {
+        confettiAnimFrame = null;
+      }
+    }
+
+    /* -----------------------------------------------------------------------
+       3. INTRO GIFT BOX OVERLAY HANDLER (BULLETPROOF CLICK/TAP)
+    ----------------------------------------------------------------------- */
+    let isOpened = false;
+
+    function handleOpenGiftBox() {
+      if (isOpened) return;
+      isOpened = true;
+
+      const giftStage = document.getElementById('gift-stage');
+      const overlay = document.getElementById('intro-overlay');
+
+      if (giftStage) {
+        giftStage.classList.add('is-opening');
+      }
+
+      playOpenSound();
+      launchConfetti(window.innerWidth * 0.35, window.innerHeight * 0.45, 75);
+      launchConfetti(window.innerWidth * 0.65, window.innerHeight * 0.45, 75);
+
+      if (overlay) {
+        overlay.classList.add('fade-out');
+        setTimeout(function () {
+          overlay.style.display = 'none';
+          document.body.style.overflow = 'auto';
+          document.body.style.overflowX = 'hidden';
+        }, 450);
+      } else {
+        document.body.style.overflow = 'auto';
+        document.body.style.overflowX = 'hidden';
+      }
+    }
+
+    /* -----------------------------------------------------------------------
+       4. SYSTEM UPDATE INSTALL PROGRESS (SECTION 3)
+    ----------------------------------------------------------------------- */
+    let isInstallingV30 = false;
+    let isInstalledV30 = false;
+
+    function installVersion30() {
+      if (isInstallingV30 || isInstalledV30) return;
+      isInstallingV30 = true;
+
+      playClickSound();
+
+      const btn = document.getElementById('install-v30-btn');
+      const wrap = document.getElementById('install-progress-wrap');
+      const statusText = document.getElementById('install-status-text');
+      const percentText = document.getElementById('install-percent-text');
+      const fillBar = document.getElementById('install-progress-fill');
+      const completeBadge = document.getElementById('upgrade-complete-badge');
+
+      if (btn) {
+        btn.disabled = true;
+        btn.textContent = '⏳ กำลังอัปเกรดเป็น Version 30.0...';
+      }
+      if (wrap) {
+        wrap.classList.add('active');
+      }
+
+      let progress = 0;
+      const timer = setInterval(function () {
+        progress += 5;
+        if (progress > 100) progress = 100;
+
+        if (fillBar) fillBar.style.width = progress + '%';
+        if (percentText) percentText.textContent = progress + '%';
+
+        if (statusText) {
+          if (progress < 40) {
+            statusText.textContent = 'กำลังติดตั้งสกิลความนิ่งสยบทุกเดดไลน์...';
+          } else if (progress < 80) {
+            statusText.textContent = 'กำลังอัปเดตโหมดง่วงได้ทุกที่หลัง 4 ทุ่ม...';
+          } else {
+            statusText.textContent = 'กำลังติดตั้งสกิลความปัง...';
+          }
+        }
+
+        if (progress >= 100) {
+          clearInterval(timer);
+          isInstallingV30 = false;
+          isInstalledV30 = true;
+
+          if (btn) {
+            btn.textContent = '🎉 ติดตั้ง Version 30.0 สำเร็จแล้ว!';
+          }
+          if (completeBadge) {
+            completeBadge.classList.add('show');
+          }
+
+          playOpenSound();
+          launchConfetti(window.innerWidth / 2, window.innerHeight * 0.4, 90);
+        }
+      }, 65);
+    }
+
+    /* -----------------------------------------------------------------------
+       5. BIRTHDAY CAKE CANDLES (SECTION 4)
+    ----------------------------------------------------------------------- */
+    let candlesAreLit = true;
+
+    function blowBirthdayCandles() {
+      if (!candlesAreLit) return;
+      candlesAreLit = false;
+
+      const flame3 = document.getElementById('flame-3');
+      const flame0 = document.getElementById('flame-0');
+      const smoke3 = document.getElementById('smoke-3');
+      const smoke0 = document.getElementById('smoke-0');
+      const blowBtn = document.getElementById('blow-candles-btn');
+      const relightBtn = document.getElementById('relight-candles-btn');
+      const wishBanner = document.getElementById('cake-wish-banner');
+      const subtitle = document.getElementById('cake-subtitle');
+
+      if (flame3) flame3.classList.add('out');
+      if (flame0) flame0.classList.add('out');
+
+      if (smoke3) {
+        smoke3.classList.remove('rise');
+        void smoke3.offsetWidth;
+        smoke3.classList.add('rise');
+      }
+      if (smoke0) {
+        smoke0.classList.remove('rise');
+        void smoke0.offsetWidth;
+        smoke0.classList.add('rise');
+      }
+
+      if (blowBtn) blowBtn.style.display = 'none';
+      if (relightBtn) relightBtn.style.display = 'inline-block';
+      if (wishBanner) wishBanner.classList.add('show');
+      if (subtitle) subtitle.textContent = 'เย้! เป่าเทียนเรียบร้อย ขอให้สมหวังทุกคำอธิษฐานเลยน้า 🥳';
+
+      playBirthdaySong();
+      launchConfetti(window.innerWidth * 0.3, window.innerHeight * 0.5, 80);
+      launchConfetti(window.innerWidth * 0.7, window.innerHeight * 0.5, 80);
+    }
+
+    function relightBirthdayCandles() {
+      candlesAreLit = true;
+
+      const flame3 = document.getElementById('flame-3');
+      const flame0 = document.getElementById('flame-0');
+      const blowBtn = document.getElementById('blow-candles-btn');
+      const relightBtn = document.getElementById('relight-candles-btn');
+      const wishBanner = document.getElementById('cake-wish-banner');
+      const subtitle = document.getElementById('cake-subtitle');
+
+      if (flame3) flame3.classList.remove('out');
+      if (flame0) flame0.classList.remove('out');
+      if (blowBtn) blowBtn.style.display = 'inline-block';
+      if (relightBtn) relightBtn.style.display = 'none';
+      if (wishBanner) wishBanner.classList.remove('show');
+      if (subtitle) subtitle.textContent = 'จุดเทียนเลข 30 อีกรอบแล้ว! อธิษฐานเพิ่มแล้วกดเป่าได้เลยจ้า';
+
+      playClickSound();
+    }
+
+    /* -----------------------------------------------------------------------
+       6. 30+ PERKS CHECKLIST (SECTION 5)
+    ----------------------------------------------------------------------- */
+    const claimedPerksSet = new Set();
+
+    function claimPerkItem(index) {
+      const card = document.getElementById('perk-' + index);
+      if (!card || claimedPerksSet.has(index)) return;
+
+      claimedPerksSet.add(index);
+      card.classList.add('claimed');
+      playClickSound();
+
+      const progressEl = document.getElementById('perks-progress-text');
+      if (progressEl) {
+        progressEl.textContent = 'รับสิทธิ์แล้ว ' + claimedPerksSet.size + '/4 รายการ';
+      }
+
+      const rect = card.getBoundingClientRect();
+      launchConfetti(rect.left + rect.width / 2, rect.top + rect.height / 2, 32);
+
+      if (claimedPerksSet.size === 4) {
+        const allDoneEl = document.getElementById('perks-all-done');
+        if (allDoneEl) allDoneEl.classList.add('show');
+        setTimeout(function () {
+          playOpenSound();
+        }, 180);
+      }
+    }
+
+    /* -----------------------------------------------------------------------
+       7. RUNAWAY BUTTON MINI-GAME (SECTION 6)
+    ----------------------------------------------------------------------- */
+    const runawayTaunts = [
+      'จับไม่ได้หรอกจ้า! 😜',
+      'วัย 30 ห้ามนอนดึกน้า! 🛌',
+      'ปุ่มนี้ปิดปรับปรุงหลัง 4 ทุ่ม! 🚫',
+      'ไปนอนเถอะเมเนเจอร์! 😴',
+      'แน่ะ! อย่าแอบเปิดคอมน้า~ 💻'
+    ];
+    let tauntIndex = 0;
+
+    function dodgeRunawayButton(event) {
+      if (event && event.preventDefault) {
+        event.preventDefault();
+      }
+      const arena = document.getElementById('runaway-arena');
+      const btn = document.getElementById('runaway-btn');
+      if (!arena || !btn) return;
+
+      btn.textContent = runawayTaunts[tauntIndex % runawayTaunts.length];
+      tauntIndex++;
+
+      const arenaWidth = arena.clientWidth;
+      const arenaHeight = arena.clientHeight;
+      const btnWidth = btn.offsetWidth;
+      const btnHeight = btn.offsetHeight;
+
+      const pad = 14;
+      const minY = 74; // Keep below the safe choice button
+      const maxX = Math.max(pad, arenaWidth - btnWidth - pad);
+      const maxY = Math.max(minY, arenaHeight - btnHeight - pad);
+
+      const nextX = pad + Math.random() * (maxX - pad);
+      const nextY = minY + Math.random() * (maxY - minY);
+
+      btn.style.transform = 'none';
+      btn.style.left = Math.round(nextX) + 'px';
+      btn.style.top = Math.round(nextY) + 'px';
+
+      playToneNote(340 + Math.random() * 240, 0.1, 'sine', 0, 0.1);
+    }
+
+    function handleSafeChoice() {
+      const resultEl = document.getElementById('safe-choice-result');
+      const runawayBtn = document.getElementById('runaway-btn');
+      if (resultEl) {
+        resultEl.classList.add('show');
+      }
+      if (runawayBtn) {
+        runawayBtn.style.display = 'none';
+      }
+      playOpenSound();
+      launchConfetti(window.innerWidth / 2, window.innerHeight * 0.55, 85);
+    }
+
+    /* -----------------------------------------------------------------------
+       8. 30+ BLESSING GACHA MACHINE (SECTION 7)
+    ----------------------------------------------------------------------- */
+    const gachaItems = [
+      {
+        rarity: 'UR',
+        emoji: '🌿',
+        name: 'ยาหม่องสมุนไพรสูตรเย็นระดับตำนาน',
+        desc: 'ทาปุ๊บเย็นปั๊บ สยบอาการตึงบ่าไหล่จากการรีวิวงานได้ภายใน 3 วินาที'
+      },
+      {
+        rarity: 'SSR',
+        emoji: '🎫',
+        name: 'บัตรเลื่อนเดดไลน์แบบเนียนๆ 1 ครั้ง',
+        desc: 'ใช้กางปกป้องทีมจากงานด่วนกะทันหันได้ทันทีแบบไร้รอยขีดข่วน'
+      },
+      {
+        rarity: 'UR',
+        emoji: '🪑',
+        name: 'เก้าอี้ Ergonomic ทิพย์แก้ปวดหลัง',
+        desc: 'โอบอุ้มกระดูกสันหลังวัย 30+ นั่งประชุมยาวแค่ไหนก็ยังยิ้มได้สบายตัว'
+      },
+      {
+        rarity: 'SSR',
+        emoji: '🧋',
+        name: 'คูปองชานมหวาน 25% ฟรีตลอดปี',
+        desc: 'เติมความสดชื่นยามบ่ายแบบเฮลท์ตี้ น้ำตาลไม่พุ่ง พุงไม่ถามหา'
+      },
+      {
+        rarity: 'UR',
+        emoji: '🛡️',
+        name: 'สกิลต้านทานงานด่วนวันศุกร์เย็น',
+        desc: 'สะท้อนคำว่า "ขอแก้นิดเดียวก่อนกลับบ้าน" ออกไปได้ 100% เต็ม'
+      },
+      {
+        rarity: 'SSR',
+        emoji: '💆',
+        name: 'ตั๋วเข้าคลับนวดแผนไทย VIP',
+        desc: 'ปลดล็อกเส้นยึดทุกจุด คืนความเฟรชให้เมเนเจอร์พร้อมลุยทุกโปรเจกต์'
+      }
+    ];
+
+    let isGachaSpinning = false;
+    let lastGachaIdx = -1;
+
+    function spinGachaMachine() {
+      if (isGachaSpinning) return;
+      isGachaSpinning = true;
+
+      const dome = document.getElementById('gacha-dome');
+      const btn = document.getElementById('gacha-btn');
+      const prizeCard = document.getElementById('gacha-prize-card');
+
+      if (dome) dome.classList.add('shaking');
+      if (btn) {
+        btn.disabled = true;
+        btn.textContent = '🎲 กำลังหมุนกาชาปอง...';
+      }
+
+      playGachaSound();
+
+      setTimeout(function () {
+        if (dome) dome.classList.remove('shaking');
+        if (btn) {
+          btn.disabled = false;
+          btn.textContent = '🎲 กดหมุนกาชาปองรับไอเทมประจำปี';
+        }
+        isGachaSpinning = false;
+
+        let idx = Math.floor(Math.random() * gachaItems.length);
+        if (idx === lastGachaIdx) {
+          idx = (idx + 1) % gachaItems.length;
+        }
+        lastGachaIdx = idx;
+
+        const item = gachaItems[idx];
+        const rarityTag = document.getElementById('gacha-rarity-tag');
+        const prizeEmoji = document.getElementById('gacha-prize-emoji');
+        const prizeName = document.getElementById('gacha-prize-name');
+        const prizeDesc = document.getElementById('gacha-prize-desc');
+
+        if (rarityTag) {
+          rarityTag.textContent = 'ระดับ ' + item.rarity;
+          rarityTag.className = 'gacha-rarity-tag mono ' + item.rarity.toLowerCase();
+        }
+        if (prizeEmoji) prizeEmoji.textContent = item.emoji;
+        if (prizeName) prizeName.textContent = '[' + item.rarity + '] ' + item.name;
+        if (prizeDesc) prizeDesc.textContent = item.desc;
+
+        if (prizeCard) {
+          prizeCard.classList.remove('show');
+          void prizeCard.offsetWidth;
+          prizeCard.classList.add('show');
+        }
+
+        launchConfetti(window.innerWidth / 2, window.innerHeight * 0.65, 60);
+      }, 650);
+    }
+
+    /* -----------------------------------------------------------------------
+       9. FLOATING EMOJI REACTION BAR (SECTION 8)
+    ----------------------------------------------------------------------- */
+    let reactionTotal = 0;
+
+    function spawnFloatingEmojis(emojiChar, sourceBtn) {
+      reactionTotal++;
+      const countPill = document.getElementById('reaction-count-pill');
+      if (countPill) {
+        countPill.textContent = '💖 ' + reactionTotal;
+      }
+
+      playToneNote(520 + (reactionTotal % 6) * 65, 0.12, 'triangle', 0, 0.11);
+
+      const rect = sourceBtn ? sourceBtn.getBoundingClientRect() : null;
+      const baseLeft = rect ? rect.left + rect.width / 2 : window.innerWidth / 2;
+
+      for (let i = 0; i < 3; i++) {
+        const el = document.createElement('span');
+        el.className = 'flying-emoji';
+        el.textContent = emojiChar;
+
+        const offsetX = (Math.random() - 0.5) * 44;
+        const driftX = (Math.random() - 0.5) * 140;
+        const spinDeg = (Math.random() - 0.5) * 50;
+
+        el.style.left = Math.max(16, Math.min(window.innerWidth - 48, baseLeft + offsetX)) + 'px';
+        el.style.setProperty('--drift-x', driftX + 'px');
+        el.style.setProperty('--spin-deg', spinDeg + 'deg');
+        el.style.animationDuration = (1.7 + Math.random() * 0.6) + 's';
+
+        document.body.appendChild(el);
+        setTimeout(function () {
+          if (el.parentNode) {
+            el.parentNode.removeChild(el);
+          }
+        }, 2400);
+      }
+    }
+
+    /* -----------------------------------------------------------------------
+       10. INITIALIZE AMBIENT STARS & EVENT LISTENERS ON DOM READY
+    ----------------------------------------------------------------------- */
+    document.addEventListener('DOMContentLoaded', function () {
+      // Populate subtle ambient twinkling stars
+      const starsContainer = document.getElementById('ambient-stars');
+      if (starsContainer) {
+        for (let i = 0; i < 24; i++) {
+          const dot = document.createElement('span');
+          dot.className = 'star-dot';
+          const size = 2 + Math.random() * 3;
+          dot.style.width = size + 'px';
+          dot.style.height = size + 'px';
+          dot.style.left = (Math.random() * 98) + '%';
+          dot.style.top = (Math.random() * 98) + '%';
+          dot.style.animationDelay = (Math.random() * 3.5) + 's';
+          starsContainer.appendChild(dot);
+        }
+      }
+
+      // Wire Intro Gift Box button via addEventListener in addition to inline onclick
+      const openBoxBtn = document.getElementById('open-box-btn');
+      if (openBoxBtn) {
+        openBoxBtn.addEventListener('click', handleOpenGiftBox);
+      }
+
+      // Wire Runaway button for both desktop mouseenter and mobile touchstart/click
+      const runawayBtn = document.getElementById('runaway-btn');
+      if (runawayBtn) {
+        runawayBtn.addEventListener('mouseenter', dodgeRunawayButton);
+        runawayBtn.addEventListener('touchstart', dodgeRunawayButton, { passive: false });
+        runawayBtn.addEventListener('click', dodgeRunawayButton);
+      }
+    });
+  </script>
+</body>
+</html>
